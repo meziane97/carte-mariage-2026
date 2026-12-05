@@ -1,0 +1,11 @@
+{
+  "name": "carte-mariage-2026",
+  "version": "1.0.0",
+  "description": "Carte d'invitation de mariage personnalisée et animée (Édition 2026) en Node.js",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["mariage", "invitation", "2026", "nodejs", "animation"],
+  "license": "MIT"
+}
