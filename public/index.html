@@ -6,7 +6,7 @@
   <title>Invitation de Mariage 2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Dancing+Script:wght@500;700&family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body data-theme="champagne">
@@ -21,7 +21,7 @@
     <button id="btn-sound" class="ctrl-btn" title="Marche Nuptiale (Musique de mariage)">
       🎵 Musique Mariage : Off
     </button>
-    <button id="btn-customize" class="ctrl-btn ctrl-btn--primary" title="Personnaliser la carte">
+    <button id="btn-customize" class="ctrl-btn ctrl-btn--primary hidden" title="Personnaliser la carte">
       🎨 Personnaliser
     </button>
   </div>
@@ -34,8 +34,10 @@
         <div class="envelope">
           <div class="envelope-back"></div>
           <div class="envelope-letter-preview">
-            <span class="preview-year">EDITION 2026</span>
+            <span class="preview-year">INVITATION · 2026</span>
             <p class="preview-names" id="preview-names">Camille &amp; Thomas</p>
+            <span class="preview-ornament" aria-hidden="true">✦ ❦ ✦</span>
+            <span class="preview-date" id="preview-date">Samedi 18 Juillet 2026</span>
           </div>
           <div class="envelope-front"></div>
           <div class="envelope-flap"></div>
@@ -82,6 +84,9 @@
           <span class="detail-label">OÙ</span>
           <strong id="card-venue">Château de Lumière</strong>
           <span id="card-address" class="detail-sub">Allée des Oliviers, 13100 Aix-en-Provence</span>
+          <a id="card-map-link" class="map-link" href="https://maps.app.goo.gl/7ejZ7FoeBb9ceMBC7" target="_blank" rel="noopener noreferrer">
+            📍 Voir la localisation
+          </a>
         </div>
       </section>
 
@@ -176,6 +181,16 @@
         </select>
       </label>
       <label>
+        Police d'écriture
+        <select id="input-font">
+          <option value="royale">👑 Royale Sculptée (Cinzel — Recommandé)</option>
+          <option value="editorial">✨ Éditoriale Chic (Playfair Italique)</option>
+          <option value="manuscrit">💌 Manuscrit Doux (Dancing Script)</option>
+          <option value="parisienne">✒️ Parisienne Fine (Alex Brush)</option>
+          <option value="classic">🖋️ Calligraphie Classique (Great Vibes)</option>
+        </select>
+      </label>
+      <label>
         Date affichée
         <input type="text" id="input-date-display" placeholder="Samedi 18 Juillet 2026" />
       </label>
@@ -194,6 +209,10 @@
       <label>
         Adresse complète
         <input type="text" id="input-address" />
+      </label>
+      <label>
+        Lien Google Maps (optionnel)
+        <input type="url" id="input-map-url" placeholder="https://maps.app.goo.gl/..." />
       </label>
       <label>
         Dress Code

@@ -112,10 +112,10 @@
   function applyUrlOverrides(cfg) {
     const params = new URLSearchParams(window.location.search);
     const copy = { ...cfg };
-    for (const key of ['bride', 'groom', 'dateDisplay', 'dateISO', 'timeDisplay', 'venueName', 'venueAddress', 'message', 'dressCode', 'theme']) {
+    for (const key of ['bride', 'groom', 'dateDisplay', 'dateISO', 'timeDisplay', 'venueName', 'venueAddress', 'mapUrl', 'message', 'dressCode', 'theme', 'fontStyle']) {
       if (params.has(key)) {
         const val = params.get(key).trim();
-        if (val || key === 'groom' || key === 'dressCode') {
+        if (val || key === 'groom' || key === 'dressCode' || key === 'mapUrl') {
           copy[key] = val;
         }
       }
@@ -131,6 +131,7 @@
   function renderConfig(cfg) {
     state.config = cfg;
     document.body.setAttribute('data-theme', cfg.theme || 'champagne');
+    document.body.setAttribute('data-font', cfg.fontStyle || 'royale');
 
     const bride = (cfg.bride || 'Camille').trim();
     const groom = (cfg.groom || '').trim();
@@ -144,6 +145,7 @@
       : `${bride[0]}`.toUpperCase();
     document.getElementById('seal-initials').textContent = initials;
     document.getElementById('preview-names').textContent = hasGroom ? `${bride} & ${groom}` : bride;
+    document.getElementById('preview-date').textContent = cfg.dateDisplay || '';
     document.getElementById('card-bride').textContent = bride;
     document.getElementById('card-ampersand').style.display = hasGroom ? '' : 'none';
     document.getElementById('card-groom').style.display = hasGroom ? '' : 'none';
@@ -153,6 +155,14 @@
     document.getElementById('card-time').textContent = cfg.timeDisplay;
     document.getElementById('card-venue').textContent = cfg.venueName;
     document.getElementById('card-address').textContent = cfg.venueAddress;
+    const mapLink = document.getElementById('card-map-link');
+    const safeMapUrl = /^https?:\/\//i.test((cfg.mapUrl || '').trim()) ? cfg.mapUrl.trim() : '';
+    if (safeMapUrl) {
+      mapLink.href = safeMapUrl;
+      mapLink.style.display = '';
+    } else {
+      mapLink.style.display = 'none';
+    }
     document.getElementById('card-message').textContent = cfg.message;
     document.getElementById('card-dresscode').textContent = cfg.dressCode;
     document.getElementById('dresscode-row').style.display = showDressCode ? '' : 'none';
@@ -180,11 +190,13 @@
     document.getElementById('input-bride').value = cfg.bride || '';
     document.getElementById('input-groom').value = cfg.groom || '';
     document.getElementById('input-theme').value = cfg.theme || 'champagne';
+    document.getElementById('input-font').value = cfg.fontStyle || 'royale';
     document.getElementById('input-date-display').value = cfg.dateDisplay || '';
     document.getElementById('input-date-iso').value = (cfg.dateISO || '').slice(0, 16);
     document.getElementById('input-time-display').value = cfg.timeDisplay || '';
     document.getElementById('input-venue').value = cfg.venueName || '';
     document.getElementById('input-address').value = cfg.venueAddress || '';
+    document.getElementById('input-map-url').value = cfg.mapUrl || '';
     document.getElementById('input-dresscode').value = cfg.dressCode || '';
     document.getElementById('input-message').value = cfg.message || '';
   }
@@ -284,8 +296,15 @@
   }
   setInterval(updateCountdown, 1000);
 
+  const urlParams = new URLSearchParams(window.location.search);
+  const adminKey = urlParams.get('admin') || '';
+  const btnCustomize = document.getElementById('btn-customize');
+  if (adminKey) {
+    btnCustomize.classList.remove('hidden');
+  }
+
   // --- 5. Studio de personnalisation ---
-  document.getElementById('btn-customize').addEventListener('click', () => {
+  btnCustomize.addEventListener('click', () => {
     studioDrawer.classList.add('open');
     studioDrawer.setAttribute('aria-hidden', 'false');
   });
@@ -304,11 +323,13 @@
       bride: document.getElementById('input-bride').value.trim() || 'Camille',
       groom: document.getElementById('input-groom').value.trim(),
       theme: document.getElementById('input-theme').value,
+      fontStyle: document.getElementById('input-font').value,
       dateDisplay: document.getElementById('input-date-display').value.trim(),
       dateISO: document.getElementById('input-date-iso').value,
       timeDisplay: document.getElementById('input-time-display').value.trim(),
       venueName: document.getElementById('input-venue').value.trim(),
       venueAddress: document.getElementById('input-address').value.trim(),
+      mapUrl: document.getElementById('input-map-url').value.trim(),
       dressCode: document.getElementById('input-dresscode').value.trim(),
       message: document.getElementById('input-message').value.trim()
     };
@@ -325,7 +346,10 @@
     try {
       const res = await fetch('/api/config', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-key': adminKey
+        },
         body: JSON.stringify(updated)
       });
       const data = await res.json();
@@ -344,7 +368,9 @@
     url.searchParams.set('bride', cfg.bride);
     url.searchParams.set('groom', cfg.groom);
     url.searchParams.set('theme', cfg.theme);
+    url.searchParams.set('fontStyle', cfg.fontStyle || 'royale');
     url.searchParams.set('venueName', cfg.venueName);
+    url.searchParams.set('mapUrl', cfg.mapUrl || '');
     url.searchParams.set('dateDisplay', cfg.dateDisplay);
     url.searchParams.set('showGroom', String(cfg.showGroom));
     url.searchParams.set('showDressCode', String(cfg.showDressCode));

@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 const PORT = process.env.PORT || 3000;
+const ADMIN_KEY = process.env.ADMIN_KEY || 'mariage2026';
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const DATA_DIR = path.join(__dirname, 'data');
 const CONFIG_FILE = path.join(DATA_DIR, 'config.json');
@@ -103,6 +104,10 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (pathname === '/api/config' && req.method === 'POST') {
+    const key = req.headers['x-admin-key'] || url.searchParams.get('admin');
+    if (key !== ADMIN_KEY) {
+      return sendJson(res, 403, { ok: false, error: 'Accès réservé à l’administrateur.' });
+    }
     try {
       const body = await readBody(req);
       const current = readJsonFile(CONFIG_FILE, {});
@@ -116,9 +121,14 @@ const server = http.createServer(async (req, res) => {
         timeDisplay: String(body.timeDisplay ?? current.timeDisplay ?? '').trim().slice(0, 60),
         venueName: String(body.venueName ?? current.venueName ?? '').trim().slice(0, 100),
         venueAddress: String(body.venueAddress ?? current.venueAddress ?? '').trim().slice(0, 160),
+        mapUrl: (() => {
+          const raw = String(body.mapUrl ?? current.mapUrl ?? '').trim().slice(0, 300);
+          return /^https?:\/\//i.test(raw) ? raw : '';
+        })(),
         message: String(body.message ?? current.message ?? '').trim().slice(0, 500),
         dressCode: String(body.dressCode ?? current.dressCode ?? '').trim().slice(0, 120),
         theme: ['champagne', 'sage', 'midnight', 'raspberry'].includes(body.theme) ? body.theme : (current.theme || 'champagne'),
+        fontStyle: ['royale', 'editorial', 'manuscrit', 'parisienne', 'classic'].includes(body.fontStyle) ? body.fontStyle : (current.fontStyle || 'royale'),
         showGroom: body.showGroom !== undefined ? Boolean(body.showGroom) : (current.showGroom !== false),
         showDressCode: body.showDressCode !== undefined ? Boolean(body.showDressCode) : (current.showDressCode !== false),
         showSchedule: body.showSchedule !== undefined ? Boolean(body.showSchedule) : (current.showSchedule !== false),
@@ -132,6 +142,10 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (pathname === '/api/rsvp' && req.method === 'GET') {
+    const key = req.headers['x-admin-key'] || url.searchParams.get('admin');
+    if (key !== ADMIN_KEY) {
+      return sendJson(res, 403, { ok: false, error: 'Accès réservé à l’administrateur.' });
+    }
     const rsvps = readJsonFile(RSVP_FILE, []);
     return sendJson(res, 200, rsvps);
   }

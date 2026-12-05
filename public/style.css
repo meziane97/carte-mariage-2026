@@ -1,4 +1,7 @@
 :root {
+  --font-script: 'Cinzel', Georgia, serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Montserrat', system-ui, -apple-system, sans-serif;
   --bg-1: #fbf7f0;
   --bg-2: #f1e6d2;
   --card-bg: rgba(255, 253, 249, 0.88);
@@ -64,6 +67,48 @@
   --seal-bg: radial-gradient(circle at 30% 28%, #f5d888, #b3245b 56%, #6e1035);
 }
 
+[data-font="royale"] {
+  --font-script: 'Cinzel', Georgia, serif;
+  --font-serif: 'Cinzel', Georgia, serif;
+  --font-sans: 'Montserrat', system-ui, -apple-system, sans-serif;
+}
+
+[data-font="editorial"] {
+  --font-script: 'Playfair Display', Georgia, serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+[data-font="editorial"] .couple-names,
+[data-font="editorial"] .preview-names {
+  font-style: italic;
+  font-weight: 600;
+}
+
+[data-font="royale"] .couple-names,
+[data-font="royale"] .preview-names {
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+[data-font="parisienne"] {
+  --font-script: 'Alex Brush', cursive;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+[data-font="manuscrit"] {
+  --font-script: 'Dancing Script', cursive;
+  --font-serif: 'Lora', Georgia, serif;
+  --font-sans: 'Lora', Georgia, serif;
+}
+
+[data-font="classic"] {
+  --font-script: 'Great Vibes', cursive;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -72,7 +117,7 @@
 
 body {
   min-height: 100vh;
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
   color: var(--text-main);
   background: radial-gradient(circle at 20% 20%, var(--bg-1), var(--bg-2));
   overflow-x: hidden;
@@ -182,11 +227,12 @@ body {
 
 .envelope {
   position: relative;
-  width: min(370px, 88vw);
-  height: 245px;
-  border-radius: 12px;
-  box-shadow: var(--shadow);
-  animation: floatEnv 4s ease-in-out infinite;
+  width: min(410px, 90vw);
+  height: 268px;
+  border-radius: 16px;
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow), 0 0 40px var(--accent-glow);
+  animation: floatEnv 4.2s ease-in-out infinite;
   will-change: transform;
 }
 
@@ -198,31 +244,35 @@ body {
 .envelope-back {
   position: absolute;
   inset: 0;
-  background: var(--env-inner);
-  border-radius: 12px;
+  background: linear-gradient(160deg, var(--env-inner), var(--env-body));
+  border-radius: 16px;
+  box-shadow: inset 0 10px 26px rgba(0, 0, 0, 0.12);
 }
 
 .envelope-letter-preview {
   position: absolute;
-  left: 16px;
-  right: 16px;
+  left: 18px;
+  right: 18px;
   top: 16px;
   bottom: 16px;
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 8px;
+  outline: 1px solid var(--card-border);
+  outline-offset: -7px;
+  border-radius: 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 16px;
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+  padding: 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.22s;
   z-index: 2;
 }
 
 .preview-year {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   letter-spacing: 0.28em;
   color: var(--accent);
   font-weight: 600;
@@ -230,19 +280,33 @@ body {
 }
 
 .preview-names {
-  font-family: 'Great Vibes', cursive;
-  font-size: 2rem;
+  font-family: var(--font-script);
+  font-size: clamp(1.9rem, 5vw, 2.35rem);
   color: var(--text-main);
+  line-height: 1.15;
+}
+
+.preview-ornament {
+  font-size: 0.78rem;
+  letter-spacing: 0.25em;
+  color: var(--accent);
+  margin: 6px 0 4px;
+}
+
+.preview-date {
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  color: var(--text-muted);
 }
 
 .envelope-front {
   position: absolute;
   inset: 0;
   z-index: 3;
-  border-radius: 12px;
+  border-radius: 16px;
   background:
-    linear-gradient(135deg, transparent 50%, var(--env-body) 50.5%),
-    linear-gradient(225deg, transparent 50%, var(--env-body) 50.5%);
+    linear-gradient(135deg, transparent 49.6%, var(--card-border) 50%, var(--env-body) 50.6%),
+    linear-gradient(225deg, transparent 49.6%, var(--card-border) 50%, var(--env-body) 50.6%);
   background-color: transparent;
   pointer-events: none;
   overflow: hidden;
@@ -254,10 +318,10 @@ body {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 55%;
-  background: var(--env-body);
-  clip-path: polygon(0 100%, 50% 15%, 100% 100%);
-  border-top: 1px solid var(--card-border);
+  height: 56%;
+  background: linear-gradient(180deg, var(--env-body), var(--env-flap));
+  clip-path: polygon(0 100%, 50% 14%, 100% 100%);
+  box-shadow: inset 0 2px 0 var(--card-border);
 }
 
 .envelope-flap {
@@ -265,26 +329,27 @@ body {
   top: 0;
   left: 0;
   right: 0;
-  height: 56%;
-  background: var(--env-flap);
+  height: 57%;
+  background: linear-gradient(180deg, var(--env-flap), var(--env-body));
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   transform-origin: top center;
   transform: perspective(900px) rotateX(0deg);
   transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0.25s;
   z-index: 4;
-  border-radius: 12px 12px 0 0;
+  border-radius: 16px 16px 0 0;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.14));
   will-change: transform;
 }
 
 .wax-seal {
   position: absolute;
   left: 50%;
-  top: 52%;
+  top: 53%;
   transform: translate(-50%, -50%);
-  width: 82px;
-  height: 82px;
+  width: 88px;
+  height: 88px;
   border-radius: 50%;
-  border: none;
+  border: 2px solid rgba(255, 232, 179, 0.65);
   background: var(--seal-bg);
   color: #fffdf7;
   z-index: 5;
@@ -293,7 +358,10 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28), inset 0 2px 4px rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.3),
+    inset 0 3px 6px rgba(255, 255, 255, 0.45),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.28);
   transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.35s ease;
   animation: pulseSeal 2.4s ease-in-out infinite;
 }
@@ -443,11 +511,12 @@ body {
 }
 
 .couple-names {
-  font-family: 'Great Vibes', cursive;
-  font-size: clamp(3rem, 8vw, 4.8rem);
-  font-weight: 400;
-  line-height: 1.15;
+  font-family: var(--font-script);
+  font-size: clamp(2.6rem, 7.5vw, 4.3rem);
+  font-weight: 500;
+  line-height: 1.18;
   color: var(--text-main);
+  text-shadow: 0 2px 18px var(--accent-glow);
 }
 
 .couple-names .ampersand {
@@ -503,13 +572,37 @@ body {
 }
 
 .detail-pill strong {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font-serif);
   font-size: 1.35rem;
 }
 
 .detail-sub {
   font-size: 0.86rem;
   color: var(--text-muted);
+}
+
+.map-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  align-self: center;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.map-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: var(--accent-glow);
 }
 
 /* Message */
@@ -530,7 +623,7 @@ body {
 
 /* Compte à rebours */
 .section-title {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font-serif);
   font-size: 1.65rem;
   text-align: center;
   margin-bottom: 16px;
