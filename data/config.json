@@ -1,0 +1,38 @@
+{
+  "bride": "Adlane",
+  "groom": "sabrina",
+  "year": "2026",
+  "dateISO": "2026-12-25T16:00",
+  "dateDisplay": "Samedi 25 Decembre 2026",
+  "timeDisplay": "À partir de 17h00",
+  "venueName": "Salle dinatoire royal Prestige",
+  "venueAddress": "Alger, kouba",
+  "message": "Nous avons la joie de vous convier à célébrer notre union sous le soleil de l'été 2026. Votre présence illuminera cette journée inoubliable.",
+  "dressCode": "",
+  "theme": "champagne",
+  "schedule": [
+    {
+      "time": "15:30",
+      "title": "Cérémonie Laïque",
+      "desc": "Dans les jardins du château"
+    },
+    {
+      "time": "17:30",
+      "title": "Vin d'Honneur",
+      "desc": "Cocktails & musique acoustique"
+    },
+    {
+      "time": "20:00",
+      "title": "Dîner de Gala",
+      "desc": "Sous la verrière étoilée"
+    },
+    {
+      "time": "23:00",
+      "title": "Soirée Dansante",
+      "desc": "DJ set jusqu'à l'aube"
+    }
+  ],
+  "showGroom": false,
+  "showDressCode": false,
+  "showSchedule": false
+}
