@@ -1,6 +1,6 @@
 {
-  "bride": "Adlane",
-  "groom": "sabrina",
+  "bride": "Adlene",
+  "groom": "Sonia",
   "year": "2026",
   "dateISO": "2026-12-25T16:00",
   "dateDisplay": "Samedi 25 Decembre 2026",
@@ -8,7 +8,7 @@
   "venueName": "Salle dinatoire royal Prestige",
   "venueAddress": "Alger, kouba",
   "mapUrl": "https://maps.app.goo.gl/7ejZ7FoeBb9ceMBC7",
-  "message": "Nous avons la joie de vous convier à célébrer notre union sous le soleil de l'été 2026. Votre présence illuminera cette journée inoubliable.",
+  "message": "Nous avons la joie de vous convier à célébrer notre union sous le soleil de l'hiver. Votre présence illuminera cette journée inoubliable.",
   "dressCode": "",
   "theme": "champagne",
   "schedule": [
@@ -33,7 +33,7 @@
       "desc": "DJ set jusqu'à l'aube"
     }
   ],
-  "showGroom": false,
+  "showGroom": true,
   "showDressCode": false,
   "showSchedule": false,
   "fontStyle": "manuscrit"
