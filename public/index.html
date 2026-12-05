@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invitation de Mariage 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body data-theme="champagne">
+  <!-- Canvas pour particules dorées et pétales animés 2026 -->
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+  <!-- Barre d'outils flottante -->
+  <div class="floating-controls">
+    <button id="btn-replay" class="ctrl-btn" title="Rejouer l'animation 2026">
+      ✨ Rejouer 2026
+    </button>
+    <button id="btn-sound" class="ctrl-btn" title="Marche Nuptiale (Musique de mariage)">
+      🎵 Musique Mariage : Off
+    </button>
+    <button id="btn-customize" class="ctrl-btn ctrl-btn--primary" title="Personnaliser la carte">
+      🎨 Personnaliser
+    </button>
+  </div>
+
+  <!-- ÉTAPE 1 : Enveloppe 3D interactive avec sceau de cire 2026 -->
+  <main class="stage">
+    <section id="envelope-stage" class="envelope-stage" aria-label="Enveloppe d'invitation">
+      <div class="year-aura" aria-hidden="true">2026</div>
+      <div class="envelope-wrapper" id="envelope-wrapper">
+        <div class="envelope">
+          <div class="envelope-back"></div>
+          <div class="envelope-letter-preview">
+            <span class="preview-year">EDITION 2026</span>
+            <p class="preview-names" id="preview-names">Camille &amp; Thomas</p>
+          </div>
+          <div class="envelope-front"></div>
+          <div class="envelope-flap"></div>
+          <button id="wax-seal" class="wax-seal" aria-label="Ouvrir l'invitation">
+            <span class="seal-ring"></span>
+            <span class="seal-initials" id="seal-initials">C&amp;T</span>
+            <span class="seal-year">2026</span>
+          </button>
+        </div>
+      </div>
+      <p class="open-hint">Cliquez sur le sceau <strong>2026</strong> pour ouvrir votre invitation</p>
+    </section>
+
+    <!-- ÉTAPE 2 : Carte d'invitation animée -->
+    <article id="invitation-card" class="invitation-card hidden" aria-label="Carte de mariage">
+      <div class="card-glow" aria-hidden="true"></div>
+
+      <!-- En-tête cinétique 2026 -->
+      <header class="card-header reveal-item">
+        <div class="badge-2026">
+          <span class="badge-sparkle">✦</span>
+          <span class="badge-text" id="card-year">ÉDITION 2026</span>
+          <span class="badge-sparkle">✦</span>
+        </div>
+        <p class="subtitle">NOUS ALLONS NOUS DIRE OUI</p>
+        <h1 class="couple-names">
+          <span id="card-bride">Camille</span>
+          <span class="ampersand" id="card-ampersand">&amp;</span>
+          <span id="card-groom">Thomas</span>
+        </h1>
+        <div class="divider-ornament" aria-hidden="true">
+          <span></span><i>❦</i><span></span>
+        </div>
+      </header>
+
+      <!-- Date & Lieu -->
+      <section class="card-details reveal-item">
+        <div class="detail-pill">
+          <span class="detail-label">QUAND</span>
+          <strong id="card-date">Samedi 18 Juillet 2026</strong>
+          <span id="card-time" class="detail-sub">À partir de 15h30</span>
+        </div>
+        <div class="detail-pill">
+          <span class="detail-label">OÙ</span>
+          <strong id="card-venue">Château de Lumière</strong>
+          <span id="card-address" class="detail-sub">Allée des Oliviers, 13100 Aix-en-Provence</span>
+        </div>
+      </section>
+
+      <!-- Message personnalisé -->
+      <section class="card-message reveal-item">
+        <p id="card-message">
+          Nous avons la joie de vous convier à célébrer notre union sous le soleil de l'été 2026. Votre présence illuminera cette journée inoubliable.
+        </p>
+        <p class="dress-code" id="dresscode-row">
+          <span>Dress Code :</span> <strong id="card-dresscode">Tenue chic &amp; champêtre — Touche dorée bienvenue</strong>
+        </p>
+      </section>
+
+      <!-- Compte à rebours en direct -->
+      <section class="countdown-section reveal-item" aria-label="Compte à rebours">
+        <h2 class="section-title">Compte à rebours 2026</h2>
+        <div class="countdown-grid">
+          <div class="count-box"><span id="cd-days">00</span><small>Jours</small></div>
+          <div class="count-box"><span id="cd-hours">00</span><small>Heures</small></div>
+          <div class="count-box"><span id="cd-mins">00</span><small>Minutes</small></div>
+          <div class="count-box"><span id="cd-secs">00</span><small>Secondes</small></div>
+        </div>
+      </section>
+
+      <!-- Programme -->
+      <section class="schedule-section reveal-item" id="schedule-section">
+        <h2 class="section-title">Le Programme</h2>
+        <div id="schedule-list" class="schedule-list"></div>
+      </section>
+
+      <!-- RSVP -->
+      <section class="rsvp-section reveal-item">
+        <h2 class="section-title">Confirmez votre présence</h2>
+        <form id="rsvp-form" class="rsvp-form">
+          <div class="form-row">
+            <input type="text" id="rsvp-name" placeholder="Votre nom complet *" required />
+            <input type="email" id="rsvp-email" placeholder="Votre email (optionnel)" />
+          </div>
+          <div class="form-row">
+            <select id="rsvp-attending">
+              <option value="yes">✨ Oui, je serai présent(e) avec joie !</option>
+              <option value="no">💌 Je ne pourrai malheureusement pas venir</option>
+            </select>
+            <input type="number" id="rsvp-guests" min="1" max="10" value="1" title="Nombre de personnes" />
+          </div>
+          <textarea id="rsvp-note" rows="2" placeholder="Un petit mot pour les mariés (optionnel)..."></textarea>
+          <button type="submit" class="submit-btn">Envoyer ma réponse</button>
+          <p id="rsvp-feedback" class="rsvp-feedback" role="status"></p>
+        </form>
+      </section>
+    </article>
+  </main>
+
+  <!-- Studio de Personnalisation (tiroir latéral) -->
+  <aside id="studio-drawer" class="studio-drawer" aria-hidden="true">
+    <div class="studio-header">
+      <h2>🎨 Studio de Personnalisation</h2>
+      <button id="btn-close-studio" class="close-btn" aria-label="Fermer">✕</button>
+    </div>
+    <form id="studio-form" class="studio-body">
+      <div class="studio-toggles">
+        <span class="toggles-title">Options d'affichage</span>
+        <label class="toggle-row">
+          <input type="checkbox" id="input-show-groom" checked />
+          <span>Afficher le 2ᵉ prénom</span>
+        </label>
+        <label class="toggle-row">
+          <input type="checkbox" id="input-show-dresscode" checked />
+          <span>Afficher le Dress Code</span>
+        </label>
+        <label class="toggle-row">
+          <input type="checkbox" id="input-show-schedule" checked />
+          <span>Afficher le Programme</span>
+        </label>
+      </div>
+
+      <label>
+        Prénom 1 (ou nom affiché)
+        <input type="text" id="input-bride" required />
+      </label>
+      <label>
+        Prénom 2 (optionnel — laisser vide pour un seul nom)
+        <input type="text" id="input-groom" placeholder="Optionnel" />
+      </label>
+      <label>
+        Thème 2026
+        <select id="input-theme">
+          <option value="champagne">✨ Or Champagne &amp; Ivoire</option>
+          <option value="raspberry">🍓 Framboise &amp; Or (Gold)</option>
+          <option value="sage">🌿 Vert Sauge &amp; Terracotta</option>
+          <option value="midnight">🌙 Bleu Nuit &amp; Or Rose</option>
+        </select>
+      </label>
+      <label>
+        Date affichée
+        <input type="text" id="input-date-display" placeholder="Samedi 18 Juillet 2026" />
+      </label>
+      <label>
+        Date &amp; Heure exacte (Compte à rebours)
+        <input type="datetime-local" id="input-date-iso" />
+      </label>
+      <label>
+        Heure d'accueil
+        <input type="text" id="input-time-display" placeholder="À partir de 15h30" />
+      </label>
+      <label>
+        Lieu de réception
+        <input type="text" id="input-venue" />
+      </label>
+      <label>
+        Adresse complète
+        <input type="text" id="input-address" />
+      </label>
+      <label>
+        Dress Code
+        <input type="text" id="input-dresscode" />
+      </label>
+      <label>
+        Message d'invitation
+        <textarea id="input-message" rows="3"></textarea>
+      </label>
+
+      <div class="studio-actions">
+        <button type="submit" class="submit-btn">💾 Enregistrer sur le serveur</button>
+        <button type="button" id="btn-copy-link" class="secondary-btn">🔗 Copier le lien personnalisé</button>
+      </div>
+      <p id="studio-feedback" class="studio-feedback" role="status"></p>
+    </form>
+  </aside>
+
+  <script src="/app.js"></script>
+</body>
+</html>
